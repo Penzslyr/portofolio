@@ -1,8 +1,25 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site of Effendi Prakoso, live at [penzslyr.vercel.app](https://penzslyr.vercel.app).
 
-Currently, two official plugins are available:
+Built with React and Vite. The name in the hero is set in Archivo, a variable font, and its letters widen as the pointer passes over them. The Night button switches the site to its dark theme.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Edit the content
+
+| What | Where |
+| --- | --- |
+| Experience, projects, skills, certifications, contact links | `src/data.js` |
+| Page layout and headline text | `src/App.jsx` |
+| Colours for both themes | top of `src/index.css` |
+| Interactive name in the hero | `src/Name.jsx` |
+| Page title, description and link preview | `index.html`, `public/og.png` |
+| Featured project screenshot | `public/skill-tree.webp` |
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` creates the production build, and `npm run lint` checks the code.

@@ -4,10 +4,10 @@ import Name from "./Name.jsx";
 import {
   certifications,
   experience,
-  featured,
   profile,
   projects,
   skills,
+  stories,
 } from "./data.js";
 
 const THEME_COLORS = { light: "#2141dd", dark: "#11163c" };
@@ -97,6 +97,9 @@ export default function App() {
               <a className="button" href="#projects">
                 See projects
               </a>
+              <a className="button quiet" href={profile.cv} download>
+                Download CV
+              </a>
               <a className="button quiet" href={`mailto:${profile.email}`}>
                 Email me
               </a>
@@ -150,35 +153,49 @@ export default function App() {
         </section>
 
         <section className="band feature" id="projects">
-          <div className="feature-text">
-            <p className="kind">Featured project</p>
-            <h2>{featured.title}</h2>
-            <p className="lead">{featured.summary}</p>
-            <ul className="facts">
-              {featured.facts.map((fact) => (
-                <li key={fact.label}>
-                  <strong>{fact.value}</strong> {fact.label}
-                </li>
-              ))}
-            </ul>
-            <div className="actions">
-              <External className="button" href={featured.live}>
-                Open the live app
+          <h2>Two projects and why I built them</h2>
+          {stories.map((story) => (
+            <article className="story" key={story.title}>
+              <div>
+                <h3>{story.title}</h3>
+                <p className="lead">{story.summary}</p>
+                {story.facts && (
+                  <ul className="facts">
+                    {story.facts.map((fact) => (
+                      <li key={fact.label}>
+                        <strong>{fact.value}</strong> {fact.label}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <External className="button" href={story.live}>
+                  Open the live app
+                  <span className="sr">: {story.title}</span>
+                </External>
+                <p className="stack">
+                  {story.year}. {story.stack}
+                </p>
+                {story.credit && <p className="credit">{story.credit}</p>}
+              </div>
+              <External className="shot" href={story.live}>
+                <img
+                  src={story.image}
+                  alt={story.imageAlt}
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                />
               </External>
-            </div>
-            <p className="stack">
-              {featured.year}. {featured.stack}
-            </p>
-          </div>
-          <External className="shot" href={featured.live}>
-            <img
-              src={featured.image}
-              alt={featured.imageAlt}
-              width="1600"
-              height="1000"
-              loading="lazy"
-            />
-          </External>
+              <dl className="reasons">
+                {story.reasons.map((reason) => (
+                  <div key={reason.title}>
+                    <dt>{reason.title}</dt>
+                    <dd>{reason.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
         </section>
 
         <section className="band">
@@ -240,6 +257,9 @@ export default function App() {
             {profile.email}
           </a>
           <div className="actions">
+            <a className="button quiet" href={profile.cv} download>
+              Download CV
+            </a>
             <a className="button quiet" href={`tel:${profile.phone}`}>
               Call {profile.phoneLabel}
             </a>

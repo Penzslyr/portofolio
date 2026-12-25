@@ -117,6 +117,13 @@ export const featured = {
 // Leave out `code` for private repositories: visitors would only get a 404.
 export const projects = [
   {
+    title: "Tengahin",
+    year: "2026",
+    text: "Meet in the middle: friends share a rough location in a lobby, then vote on a cafe or restaurant that is a fair trip for everyone.",
+    stack: "React, TypeScript, Leaflet, Redis",
+    live: "https://tengahin-psi.vercel.app",
+  },
+  {
     title: "Pamper Rush",
     year: "2026",
     text: "A cozy salon time management game for iPhone, playable in Safari. In progress.",

@@ -7,6 +7,7 @@ export const profile = {
   phoneLabel: "+62 821 4394 1519",
   github: "https://github.com/Penzslyr",
   linkedin: "https://www.linkedin.com/in/effendi-prakoso/",
+  cv: "/Effendi-Prakoso-CV.pdf",
 };
 
 export const certifications = [
@@ -97,32 +98,68 @@ export const skills = [
   { group: "Ways of working", items: ["Git", "Scrum", "Jira"] },
 ];
 
-export const featured = {
-  title: "SAP S/4HANA Skill Tree",
-  year: "2026",
-  summary:
-    "An interactive map of how SAP S/4HANA runs a business end to end. Open any step to see its transaction, tables, journal entry, and the CDS views, APIs and BAdIs a developer would use to extend it.",
-  facts: [
-    { value: "4", label: "value streams" },
-    { value: "29", label: "process steps" },
-    { value: "7", label: "FI/CO simulators" },
-  ],
-  stack: "React, TypeScript, Vite, Tailwind CSS",
-  live: "https://sap-skill-tree.vercel.app",
-  image: "/skill-tree.webp",
-  imageAlt:
-    "SAP S/4HANA Skill Tree with the Goods Receipt step open, showing its transaction, documents and checks.",
-};
-
-// Leave out `code` for private repositories: visitors would only get a 404.
-export const projects = [
+// The two projects told in full, with the reasons behind them.
+export const stories = [
+  {
+    title: "SAP S/4HANA Skill Tree",
+    year: "2026",
+    summary:
+      "An interactive map of how SAP S/4HANA runs a business end to end. Open any step to see its transaction, tables, journal entry, and the CDS views, APIs and BAdIs a developer would use to extend it.",
+    facts: [
+      { value: "4", label: "value streams" },
+      { value: "29", label: "process steps" },
+      { value: "7", label: "FI/CO simulators" },
+    ],
+    reasons: [
+      {
+        title: "The problem",
+        text: "I write ABAP, and I wanted to understand the business process around the code. I built this for myself, as a way to learn it.",
+      },
+      {
+        title: "Why a map",
+        text: "One purchase passes through purchasing, the warehouse and finance. On a map I can follow it from the first request to the payment, and see what the business does and what gets posted at each step.",
+      },
+      {
+        title: "The hard part",
+        text: "Getting the SAP details right, because a wrong entry would teach me the wrong thing. Automated tests check that debit equals credit in every simulator scenario, and object names I could not confirm were left out.",
+      },
+    ],
+    stack: "React, TypeScript, Vite, Tailwind CSS",
+    live: "https://sap-skill-tree.vercel.app",
+    image: "/skill-tree.webp",
+    imageAlt:
+      "SAP S/4HANA Skill Tree with the Goods Receipt step open, showing its transaction, documents and checks.",
+  },
   {
     title: "Tengahin",
     year: "2026",
-    text: "Meet in the middle: friends share a rough location in a lobby, then vote on a cafe or restaurant that is a fair trip for everyone.",
+    summary:
+      "Meet in the middle: friends share a rough location in a lobby, then vote on a cafe or restaurant that is a fair trip for everyone.",
+    reasons: [
+      {
+        title: "The problem",
+        text: "I wanted to hang out with friends, but we live far apart and nobody could tell where the middle was.",
+      },
+      {
+        title: "Why not the average",
+        text: "An average drifts towards whichever side has more people. Tengahin takes the centre of the smallest circle that holds everyone, then ranks places mainly by the longest trip anyone has to make.",
+      },
+      {
+        title: "The hard part",
+        text: "Using people’s locations without holding on to them. The phone rounds each one to a grid of about 500 metres before sending it, and every lobby is deleted within 24 hours.",
+      },
+    ],
     stack: "React, TypeScript, Leaflet, Redis",
+    credit: "Map data © OpenStreetMap contributors.",
     live: "https://tengahin-psi.vercel.app",
+    image: "/tengahin.webp",
+    imageAlt:
+      "Tengahin with four friends on a map of Yogyakarta. Three start in the north and one in the south, and the top place is 7.8 to 9.4 km from each of them.",
   },
+];
+
+// Leave out `code` for private repositories: visitors would only get a 404.
+export const projects = [
   {
     title: "Pamper Rush",
     year: "2026",

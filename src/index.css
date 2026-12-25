@@ -70,6 +70,7 @@ ol {
 
 h1,
 h2,
+.story h3,
 .facts strong {
   font-family: "Archivo Variable", "Arial Black", sans-serif;
   font-stretch: 118%;
@@ -367,13 +368,9 @@ a {
   font-size: 16px;
 }
 
-/* Featured project */
+/* Projects told in full */
 
 .feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: 48px clamp(40px, 6vw, 90px);
   background: var(--feature);
   color: var(--feature-text);
   --button: var(--feature-text);
@@ -381,10 +378,53 @@ a {
   --focus: var(--feature-text);
 }
 
-.feature .kind {
-  margin-bottom: 8px;
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 48px clamp(40px, 6vw, 90px);
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.story + .story {
+  margin-top: clamp(80px, 10vw, 144px);
+}
+
+.story h3 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.credit {
   color: var(--feature-soft);
+  font-size: 15px;
+}
+
+/* The reasons line up with the text and the screenshot above them. */
+.reasons {
+  grid-column: 1 / -1;
+}
+
+.reasons > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 6px clamp(40px, 6vw, 90px);
+  padding: 22px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.reasons > div:last-child {
+  padding-bottom: 0;
+}
+
+.reasons dt {
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.4;
+}
+
+.reasons dd {
+  max-width: 36em;
+  font-size: 18px;
 }
 
 .feature .lead {
@@ -533,12 +573,16 @@ a {
 }
 
 @media (max-width: 1080px) {
-  .feature {
+  .story {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 900px) {
+  .reasons > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .hero h1 {
     font-size: 18vw;
     font-stretch: 125%;

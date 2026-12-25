@@ -13,7 +13,8 @@ Built with React and Vite. The name in the hero is set in Archivo, a variable fo
 | Colours for both themes | top of `src/index.css` |
 | Interactive name in the hero | `src/Name.jsx` |
 | Page title, description and link preview | `index.html`, `public/og.png` |
-| Featured project screenshot | `public/skill-tree.webp` |
+| Screenshots in the project stories | `public/skill-tree.webp`, `public/tengahin.webp` |
+| CV behind the Download CV button | `public/Effendi-Prakoso-CV.pdf` |
 
 ## Run it
 
